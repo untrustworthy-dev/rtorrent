@@ -1,3 +1,3 @@
 #!/bin/sh
 
-rm /rtorrent/data/session/rtorrent.lock /rtorrent/data/session/rtorrent.pid
+rm /rtorrent/data/session/rtorrent.lock /rtorrent/data/session/rtorrent.pid || true
