@@ -4,6 +4,13 @@ network.block.ipv6.set = true
 network.bind_address.ipv4.set = (system.env, RTORRENT_IP)
 network.listen.port.set = (system.env, RTORRENT_PORT)
 
+network.xmlrpc.size_limit.set = 64M
+branch = ((system.env, RTORRENT_RPC_LISTENER)), \
+    ((network.scgi.open_port, (system.env, RTORRENT_RPC_LISTENER))), \
+    ((branch, ((system.env, RTORRENT_RPC_PATH)), \
+        ((network.scgi.open_local, (system.env, RTORRENT_RPC_PATH))), \
+        ((print, "No RPC listener or socket path set; SCGI disabled"))))
+
 # Instance layout (base paths)
 method.insert = cfg.basedir, private|const|string, "/rtorrent/"
 method.insert = cfg.download_incomplete, private|const|string, "/downloads/incomplete/"
@@ -29,6 +36,24 @@ execute.throw = mkdir, -p,\
 session.path.set = (cfg.session)
 directory.default.set = (cfg.download_incomplete)
 system.cwd.set = (directory.default)
+
+# Watch the watch directories
+method.insert = watch.load.start_verbose, simple|private,\
+    "branch=\"match=argument.0=,.*[.]torrent$\",\"load.start_verbose=$argument.0=,d.delete_tied=\""
+
+method.insert = watch.load.verbose, simple|private,\
+    "branch=\"match=argument.0=,.*[.]torrent$\",\"load.verbose=$argument.0=,d.delete_tied=\""
+
+directory.watch.ready = (cat, (cfg.watch), "start/"), watch.load.start_verbose
+directory.watch.ready = (cat, (cfg.watch), "load/"), watch.load.verbose
+
+system.sockets.max_size.set = 50000
+system.sockets.files.min_alloc.set = 12288
+system.sockets.http.min_alloc.set = 64
+
+pieces.hash.on_completion.set = no
+pieces.preload.type.set = 0
+pieces.memory.max.set = 3600M
 
 # HELPERS: one-line entries (libtorrent prepends an epoch timestamp)
 #   d.log_event        -> "<verb>: <name> [<hash>]"
@@ -60,26 +85,6 @@ schedule = log_stats, 60, 300,\
         " complete=",       ((view.size, "complete")),\
         " down=", ((convert.xb, ((throttle.global_down.rate)))), "/s",\
         " up=",   ((convert.xb, ((throttle.global_up.rate)))),   "/s"))
-
-network.scgi.open_local = /ipc/rtorrent/rtorrent.sock
-network.xmlrpc.size_limit.set = 16M
-
-system.sockets.max_size.set = 50000
-system.sockets.files.min_alloc.set = 12288
-system.sockets.http.min_alloc.set = 64
-
-pieces.hash.on_completion.set = no
-pieces.preload.type.set = 0
-pieces.memory.max.set = 3600M
-
-method.insert = watch.load.start_verbose, simple|private,\
-    "branch=\"match=argument.0=,.*[.]torrent$\",\"load.start_verbose=$argument.0=,d.delete_tied=\""
-
-method.insert = watch.load.verbose, simple|private,\
-    "branch=\"match=argument.0=,.*[.]torrent$\",\"load.verbose=$argument.0=,d.delete_tied=\""
-
-directory.watch.ready = (cat, (cfg.watch), "start/"), watch.load.start_verbose
-directory.watch.ready = (cat, (cfg.watch), "load/"), watch.load.verbose
 
 method.set_key = event.download.finished, move_on_complete,\
     {(d.custom.set, move_state, queued),\

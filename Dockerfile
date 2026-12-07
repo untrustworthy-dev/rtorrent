@@ -158,7 +158,7 @@ ENV APP_BIN=rtorrent \
     PYRO_CONF="/rtorrent/config.toml"
 HEALTHCHECK --interval=30s --timeout=5s --start-period=90s --retries=5 \
   CMD rtxmlrpc system.pid > /dev/null || exit 1
-VOLUME [ "/rtorrent/data", "/ipc/rtorrent", "/downloads" ]
+VOLUME [ "/rtorrent/data", "/downloads" ]
 USER nonroot
 ENTRYPOINT [ "/entry.sh" ]
 CMD [ "rtorrent", "-n", "-o", "import=/rtorrent/rtorrent.rc" ]
