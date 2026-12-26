@@ -1,13 +1,13 @@
 {
   "rtorrent": {
-    "version": "0.16.29",
-    "url": "https://github.com/rakshasa/rtorrent/releases/download/v0.16.29/rtorrent-0.16.29.tar.gz",
-    "sha256": "baaa11030634bae737659f0ba55b62cba19e9cb3da48654b45eb295e14ea5d51"
+    "version": "0.16.32",
+    "url": "https://github.com/rakshasa/rtorrent/releases/download/v0.16.32/rtorrent-0.16.32.tar.gz",
+    "sha256": "9e974d3580efa29294d8351bb8bd7c6aada84820e056affdd907114c2924bc55"
   },
   "libtorrent": {
-    "version": "0.16.29",
-    "url": "https://github.com/rakshasa/rtorrent/releases/download/v0.16.29/libtorrent-0.16.29.tar.gz",
-    "sha256": "6e920be2d548d1b4a57221566d7297c656812f1ffade38f0e633d05a3fc12583"
+    "version": "0.16.32",
+    "url": "https://github.com/rakshasa/rtorrent/releases/download/v0.16.32/libtorrent-0.16.32.tar.gz",
+    "sha256": "61600ffd7c05f78c9e08bef5b977a043ca6695b430f46fb91c4de73f885d9b06"
   },
   "curl": {
     "version": "8.24.0",
@@ -20,9 +20,9 @@
     "sha256": "9364b70a12eb59a06830fb488d9357f90100dff0d98b23ea3593a183d43e6f2f"
   },
   "nghttp2": {
-    "version": "1.71.0",
-    "url": "https://github.com/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.gz",
-    "sha256": "0cdd35ecec77919b4b7b245f87fe8d2216e3d62da854eb0838c594ff058042fc"
+    "version": "1.72.0",
+    "url": "https://github.com/nghttp2/nghttp2/releases/download/v1.72.0/nghttp2-1.72.0.tar.gz",
+    "sha256": "443b05d6cae9ffe934257d350c6fb93a68d0a082503f09030a08f4b32d798dcd"
   },
   "openssl": {
     "version": "4.1.1",
